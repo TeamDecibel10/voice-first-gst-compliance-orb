@@ -5,5 +5,7 @@ export const config = { api: { bodyParser: { sizeLimit: '4mb' } } };
 
 export default async function handler(req, res) {
   const url = new URL(req.url, 'http://localhost');
-  return handleApi(req, res, url.pathname);
+  const forwarded = url.searchParams.get('__path');
+  const pathname = forwarded ? `/api/${forwarded.replace(/^\/+/, '')}` : url.pathname;
+  return handleApi(req, res, pathname);
 }
