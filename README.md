@@ -29,7 +29,7 @@ A **voice-first** Inventory Management and GST Compliance mobile & web applicati
 | Mobile & Web UI | React Native, Expo, Expo Router, React Native Reanimated, React Native Web |
 | Backend & Auth | Supabase (`@supabase/supabase-js`, Email + Google OAuth, RLS-protected JSON workspace) |
 | AI Integration | Google Gemini REST API exclusively (STT, Chat, Vision, TTS, Embeddings) |
-| Web API & Hosting | Node.js static + API server (Docker) & Vercel Serverless Functions (`api/[...path].mjs`) |
+| Web API & Hosting | Node.js static + API server (Docker) & Vercel Serverless Functions (`api/index.mjs`) |
 | Package Manager | `pnpm` (monorepo workspace) |
 | Containerization | Docker & Docker Compose (multi-stage Alpine build) |
 
@@ -48,7 +48,7 @@ gst-compliance-engine/
 │   └── schema.sql               # One-time SQL setup for Supabase workspaces table + RLS
 └── apps/
     └── mobile/                  # Expo app (Android, iOS, Web) + server/API
-        ├── api/[...path].mjs    # Vercel serverless API entry point
+        ├── api/index.mjs        # Vercel serverless API entry point
         ├── server/
         │   ├── index.mjs        # Production Node server (static dist + /api)
         │   ├── router.mjs       # Shared API router (/api/config, /api/handshake, /api/ai/*)
@@ -215,6 +215,6 @@ Copy `.env.example` to `.env` in the repository root. Every variable is optional
 
 1. Import this repository in [Vercel](https://vercel.com/new).
 2. Set **Root Directory** to `apps/mobile`.
-3. `apps/mobile/vercel.json` is preconfigured with the pnpm install, Expo web export (`dist`), SPA rewrites, and serverless API routes (`api/[...path].mjs`).
+3. `apps/mobile/vercel.json` is preconfigured with the pnpm install, Expo web export (`dist`), SPA rewrites, and serverless API routes (`api/index.mjs`).
 4. Add any desired environment variables (`SUPABASE_*`, `GEMINI_*`, `SHOW_HANDSHAKE_BUTTON`) in **Project Settings → Environment Variables**.
 5. Deploy! The app works immediately in Demo Mode even if no environment variables are set, and automatically activates Auth and Gemini AI when configured.
