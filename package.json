@@ -1,0 +1,17 @@
+{
+  "name": "gst-compliance-engine",
+  "private": true,
+  "version": "1.0.0",
+  "packageManager": "pnpm@10.15.0",
+  "scripts": {
+    "dev": "pnpm --filter @gstvoice/mobile start",
+    "web": "pnpm --filter @gstvoice/mobile web",
+    "android": "pnpm --filter @gstvoice/mobile android",
+    "ios": "pnpm --filter @gstvoice/mobile ios",
+    "build:web": "pnpm --filter @gstvoice/mobile build:web",
+    "serve:web": "pnpm --filter @gstvoice/mobile serve",
+    "seed": "pnpm --filter @gstvoice/mobile seed",
+    "seed:sql": "pnpm --filter @gstvoice/mobile seed:sql",
+    "typecheck": "pnpm --filter @gstvoice/mobile typecheck"
+  }
+}

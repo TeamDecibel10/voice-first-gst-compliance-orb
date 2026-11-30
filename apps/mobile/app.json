@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "Bolo GST",
+    "slug": "gst-voice",
+    "scheme": "gstvoice",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "backgroundColor": "#0F172A",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "in.gstvoice.app",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "The microphone is used for voice commands such as recording a sale or asking about stock.",
+        "NSCameraUsageDescription": "The camera is used to scan purchase bills.",
+        "NSPhotoLibraryUsageDescription": "Photos are used to scan purchase bills."
+      }
+    },
+    "android": {
+      "package": "in.gstvoice.app",
+      "permissions": ["RECORD_AUDIO", "CAMERA"],
+      "adaptiveIcon": { "backgroundColor": "#0F172A" }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/favicon.png",
+      "name": "Bolo GST"
+    },
+    "plugins": [
+      "expo-router",
+      ["expo-audio", { "microphonePermission": "Allow the app to use the microphone for voice commands." }],
+      ["expo-image-picker", { "photosPermission": "Allow access to photos to scan bills.", "cameraPermission": "Allow camera access to scan bills." }]
+    ],
+    "experiments": { "typedRoutes": false }
+  }
+}
